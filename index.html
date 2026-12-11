@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-AI | Clap twice. Your PC is listening.</title>
+  <meta name="description" content="K-AI is a voice assistant for Windows that wakes on a double clap, greets you with the weather, opens your apps and answers out loud, powered by Claude.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- navigation -->
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="" width="36" height="36">
+      <span>K<b>·</b>AI <small>voice</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#get">Get K-AI</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">A voice assistant for Windows, built at the University of South Carolina</p>
+        <h1>Clap twice.<br><span>Your PC is listening.</span></h1>
+        <p class="lead">
+          K-AI wakes up on a double clap, greets you with the weather, then does what you say:
+          opens your apps and projects, practices interviews with you, saves your ideas and
+          answers out loud in a calm voice. Its brain is Claude.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#get">Get K-AI for Windows</a>
+          <a class="btn btn-ghost" href="#demo">Try it in your browser</a>
+        </div>
+        <ul class="chips">
+          <li>Free</li>
+          <li>Speech-to-text runs on your PC</li>
+          <li>Uses your Claude login</li>
+        </ul>
+      </div>
+
+      <!-- live demo orb -->
+      <div class="hero-demo" id="demo">
+        <div class="orb-stage">
+          <canvas id="orb" width="420" height="420" aria-label="K-AI orb"></canvas>
+        </div>
+        <p class="caption" id="caption" aria-live="polite">Click the orb, or turn on your mic and clap twice.</p>
+        <div class="demo-controls">
+          <button class="btn btn-small" id="mic-btn">🎤 Listen for claps</button>
+          <span class="mic-meter" aria-hidden="true"><span id="meter"></span></span>
+        </div>
+        <p class="fine">The demo hears claps in your browser only. No audio is recorded or sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- orb states -->
+    <section class="states">
+      <div class="state"><i class="dot asleep"></i><b>Asleep</b><span>Waiting for two claps</span></div>
+      <div class="state"><i class="dot listening"></i><b>Listening</b><span>Hearing what you say</span></div>
+      <div class="state"><i class="dot thinking"></i><b>Thinking</b><span>Claude is on it</span></div>
+      <div class="state"><i class="dot speaking"></i><b>Speaking</b><span>Answering out loud</span></div>
+    </section>
+
+    <!-- features -->
+    <section class="section" id="features">
+      <p class="kicker">What it does</p>
+      <h2>Less clicking. More getting things done.</h2>
+      <p class="section-lead">Say it the way you'd say it to a friend. Tap any card to hear how K-AI answers.</p>
+
+      <div class="cards">
+        <article class="card" data-say="interview">
+          <h3>Land the internship</h3>
+          <p>Mock interviews out loud, one question at a time, with feedback that uses the STAR method.</p>
+          <q>Interview me for a consulting internship.</q>
+        </article>
+        <article class="card" data-say="project">
+          <h3>Jump into your code</h3>
+          <p>Opens your projects straight in VS Code, and answers coding questions while you work.</p>
+          <q>Open my StormReady project.</q>
+        </article>
+        <article class="card" data-say="tool">
+          <h3>Pick the right AI tool</h3>
+          <p>Recommends tools from the live K·AI directory first, sorted by what you're trying to do.</p>
+          <q>Which AI tool should I use to study?</q>
+        </article>
+        <article class="card" data-say="note">
+          <h3>Never lose an idea</h3>
+          <p>Speak an idea and it lands in your ideas journal. Ask later and K-AI reads it back.</p>
+          <q>Note that I should add dark mode to the K·AI site.</q>
+        </article>
+        <article class="card" data-say="weather">
+          <h3>Know before you go</h3>
+          <p>A weather greeting every time, plus StormReady-style heads-ups for storms, ice and wind.</p>
+          <q>Do I need a jacket today?</q>
+        </article>
+        <article class="card" data-say="music">
+          <h3>Open anything</h3>
+          <p>Any app in your Start menu, or a website when the app isn't installed. Music too.</p>
+          <q>I want some lo-fi music.</q>
+        </article>
+      </div>
+      <p class="fine center">Card answers are samples. The real K-AI writes every answer live with Claude.</p>
+    </section>
+
+    <!-- how it works -->
+    <section class="section how" id="how">
+      <p class="kicker">How it works</p>
+      <h2>Clap. Talk. Done.</h2>
+      <ol class="steps">
+        <li><b>01</b><h3>Clap twice</h3><p>K-AI only wakes for two sharp claps that stand alone, so typing and mouse clicks don't set it off. Or just click the orb.</p></li>
+        <li><b>02</b><h3>Hear the briefing</h3><p>The weather, a heads-up if a storm is coming, and the one thing to focus on today.</p></li>
+        <li><b>03</b><h3>Say what you need</h3><p>Your words become text right on your PC, then Claude works out the answer and the action.</p></li>
+        <li><b>04</b><h3>It happens</h3><p>Apps open, projects launch, ideas get saved, and K-AI tells you what it did.</p></li>
+      </ol>
+
+      <div class="transcript" id="transcript" aria-live="polite">
+        <div class="transcript-head"><span class="dot speaking"></span> Example conversation</div>
+        <div class="lines" id="lines"></div>
+        <button class="btn btn-small btn-ghost" id="replay">Replay</button>
+      </div>
+    </section>
+
+    <!-- privacy -->
+    <section class="section" id="privacy">
+      <p class="kicker">Privacy</p>
+      <h2>Your voice stays on your PC.</h2>
+      <p class="section-lead">K-AI is clear about what leaves your computer and why.</p>
+      <div class="flow">
+        <div class="flow-step local"><b>You speak</b><span>Microphone</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step local"><b>Speech to text</b><span>Runs on your PC. Recordings are never uploaded.</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step cloud"><b>Claude</b><span>Gets the text, through your own Claude login</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step cloud"><b>Voice</b><span>The reply is spoken by an online voice, with an offline fallback</span></div>
+      </div>
+      <ul class="ticks">
+        <li>Your profile, settings and ideas journal are plain files on your PC that you can read and edit.</li>
+        <li>No account, no API key, and no subscription. K-AI uses the Claude Code login you already have.</li>
+        <li>Weather comes from Open-Meteo. Set your city once and your location is never looked up.</li>
+      </ul>
+    </section>
+
+    <!-- made at usc -->
+    <section class="section usc">
+      <div>
+        <p class="kicker">The K·AI family</p>
+        <h2>Made by a Gamecock who'd rather be building.</h2>
+        <p>
+          K-AI started as K·AI, a directory that helps people find the right AI tool by category.
+          K-AI voice is the next step: an assistant that knows those tools, knows your projects and
+          helps you chase your goals. It's built by Kevin Beni, a Computer Information Systems
+          student at the University of South Carolina.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-ghost btn-small" href="https://kevinbenii.github.io/csce242/projects/part7/index.html">Visit the K·AI directory</a>
+          <a class="btn btn-ghost btn-small" href="https://kevinbenii.github.io/stormready-sc/">See StormReady SC</a>
+          <a class="btn btn-ghost btn-small" href="https://kevinbenii.github.io">Kevin's portfolio</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>~5 s</b><span>from question to answer</span></div>
+        <div><b>2 s</b><span>to turn speech into text</span></div>
+        <div><b>180+</b><span>apps it can open</span></div>
+        <div><b>$0</b><span>forever</span></div>
+      </div>
+    </section>
+
+    <!-- get started -->
+    <section class="section get" id="get">
+      <p class="kicker">Get started</p>
+      <h2>Up and running in three steps.</h2>
+      <ol class="steps three">
+        <li><b>1</b><h3>Get the files</h3><p>Download K-AI and put the folder anywhere, like Documents.</p></li>
+        <li><b>2</b><h3>Sign in to Claude Code</h3><p>Run <code>claude auth login</code> once. That's K-AI's brain.</p></li>
+        <li><b>3</b><h3>Clap twice</h3><p>Open the K-AI icon. The orb appears in the corner, ready.</p></li>
+      </ol>
+      <p class="fine center">Needs Windows 10 or 11, Python 3.11 and Claude Code. Works best with a laptop or USB mic.</p>
+      <div class="cta-row center">
+        <a class="btn" href="https://github.com/kevinbenii">Download on GitHub</a>
+      </div>
+    </section>
+
+    <!-- faq -->
+    <section class="section" id="faq">
+      <p class="kicker">FAQ</p>
+      <h2>Questions, answered.</h2>
+      <div class="faq">
+        <details>
+          <summary>What does K-AI cost?</summary>
+          <p>Nothing. K-AI is free. Its brain is Claude through the Claude Code login you already have, so there's no separate key or bill from K-AI.</p>
+        </details>
+        <details>
+          <summary>Won't it wake up every time I type or drop something?</summary>
+          <p>No. It needs two claps between 0.12 and 1 second apart, with quiet just before and after. A clap rings for 10 to 90 milliseconds. Keystrokes and mouse clicks die out faster, and voices last longer, so they're ignored. A calibration mode shows exactly what it hears.</p>
+        </details>
+        <details>
+          <summary>Is it always recording me?</summary>
+          <p>While asleep it only measures how loud and sharp sounds are, looking for claps. Nothing is saved. Once awake, your words are turned into text on your PC, and only that text goes to Claude.</p>
+        </details>
+        <details>
+          <summary>What can it open?</summary>
+          <p>Any app in your Start menu, your coding projects in VS Code, and saved websites like your portfolio or LinkedIn. Ask for something it can't find and it offers the website instead.</p>
+        </details>
+        <details>
+          <summary>Can I make it mine?</summary>
+          <p>Yes. Write your goals, classes and deadlines in profile.md and K-AI reads it before every answer. config.json sets your city, voice, clap sensitivity, daily focus lines and project shortcuts.</p>
+        </details>
+        <details>
+          <summary>What if Claude or the internet is down?</summary>
+          <p>K-AI says so out loud instead of going quiet. If the online voice can't be reached, it switches to the built-in Windows voice for that sentence and keeps going.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo.png" alt="" width="28" height="28">
+      <span>K<b>·</b>AI voice</span>
+    </div>
+    <p>Built by Kevin Beni · University of South Carolina · Powered by Claude</p>
+    <p class="fine">K-AI is an independent student project and isn't affiliated with Anthropic or Microsoft.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
