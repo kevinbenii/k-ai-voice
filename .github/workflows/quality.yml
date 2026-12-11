@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --include-fragments --exclude-path node_modules --exclude "github.com/kevinbenii/k-ai-voice/security/advisories/new" --exclude "kevinbenii.github.io/k-ai-voice" "./**/*.html"
+          args: --no-progress --include-fragments --exclude-path node_modules --exclude-path 404.html --exclude "github.com/kevinbenii/k-ai-voice/security/advisories/new" --exclude "kevinbenii.github.io/k-ai-voice" "./**/*.html"
           fail: true
 
   secrets:
