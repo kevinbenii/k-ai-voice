@@ -1,0 +1,13 @@
+{
+  "name": "k-ai-voice-site",
+  "private": true,
+  "type": "module",
+  "description": "Quality checks for the K-AI voice website",
+  "scripts": {
+    "check": "node tests/site-check.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.0"
+  }
+}
